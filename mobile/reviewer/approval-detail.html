@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审批详情 · 团学干部 · 副书记</title>
+<style>
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --success:#1BB975; --success-bg:#E8FCF4; --success-border:#A7F3D0; --warning:#F29100; --warning-bg:#FFF5E5; --danger:#DF2027; --danger-bg:#FCE8EA; --danger-border:#F6BCBE;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#EAEEF2; --bg-page:#F4F6F9; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-lg:0 10px 30px rgba(16,42,67,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font);color:var(--text-1);-webkit-font-smoothing:antialiased;background:linear-gradient(160deg,#e7edf3,#f4f6f9);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 12px}
+  a{text-decoration:none;color:inherit} svg{display:block}
+  .stage-top{width:390px;max-width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .stage-top .t{font-size:13px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:8px} .stage-top .t .d{width:8px;height:8px;border-radius:50%;background:var(--warning)}
+  .stage-top a{font-size:12.5px;color:var(--primary);display:flex;align-items:center;gap:4px} .stage-top a svg{width:14px;height:14px}
+  .phone{width:390px;max-width:100%;height:812px;background:var(--bg-page);border-radius:40px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.05)}
+  .statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:14px;font-weight:600;color:var(--text-1);flex-shrink:0} .statusbar .ri{display:flex;gap:6px} .statusbar svg{width:16px;height:16px}
+  .appbar{height:50px;display:flex;align-items:center;padding:0 16px;background:#fff;border-bottom:1px solid var(--border-light);flex-shrink:0;gap:8px} .appbar .bk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center} .appbar .bk svg{width:20px;height:20px} .appbar .tt{font-size:16px;font-weight:600}
+  .screen{flex:1;overflow-y:auto;padding:16px} .screen::-webkit-scrollbar{width:0}
+  .card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:14px}
+  .card .ch{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px} .card .ch .bar{width:4px;height:14px;border-radius:2px;background:var(--primary)}
+  .info-list .r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-light);font-size:13px} .info-list .r:last-child{border-bottom:none}
+  .info-list .k{color:var(--text-3)} .info-list .v{color:var(--text-1);font-weight:500}
+  .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:9px 12px;border-radius:var(--r-md);background:var(--success-bg);border:1px solid var(--success-border);color:var(--success);margin-bottom:8px} .chk:last-child{margin-bottom:0} .chk svg{width:15px;height:15px}
+  .cert{border:1px dashed var(--border);border-radius:var(--r-md);background:#FBFDFF;padding:16px;font-size:12px;color:var(--text-2)}
+  .cert h4{text-align:center;font-size:15px;color:var(--text-1);margin:4px 0 12px;letter-spacing:2px}
+  .cert p{line-height:2;text-indent:2em;font-size:12.5px;color:#1a1a1a}
+  .cert .sign{text-align:right;margin-top:12px;font-size:11.5px;color:#1a1a1a;position:relative}
+  .cert .seal{display:inline-block;margin-top:4px;width:54px;height:54px;border:2px solid #c0121a;border-radius:50%;color:#c0121a;font-size:8px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.5;line-height:1.3}
+  .fitem{margin-top:12px} .fitem label{display:block;font-size:12.5px;color:var(--text-2);margin-bottom:6px}
+  .ctrl{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md);font-family:var(--font);font-size:13px;color:var(--text-1);outline:none;resize:vertical;min-height:64px} .ctrl:focus{border-color:var(--primary)}
+  .bottom-bar{padding:12px 16px;background:#fff;border-top:1px solid var(--border-light);flex-shrink:0;display:flex;gap:12px}
+  .btn{flex:1;height:46px;border-radius:var(--r-md);font-size:15px;font-weight:600;font-family:var(--font);border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px} .btn svg{width:18px;height:18px}
+  .btn-ok{background:var(--success);color:#fff} .btn-no{background:#fff;color:var(--danger);border-color:var(--danger-border)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .toast-mask{position:absolute;inset:0;background:rgba(16,42,67,.45);display:none;align-items:center;justify-content:center;z-index:50;border-radius:40px}
+  .toast-mask:target{display:flex}
+  .toast-card{width:280px;background:#fff;border-radius:16px;padding:26px 22px;text-align:center;box-shadow:var(--shadow-lg)}
+  .toast-ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px} .toast-ic svg{width:32px;height:32px}
+  .toast-ic.ok{background:var(--success-bg);color:var(--success)} .toast-ic.no{background:var(--danger-bg);color:var(--danger)}
+  .toast-t{font-size:18px;font-weight:700}
+  .toast-s{font-size:12.5px;color:var(--text-3);margin:8px 0 18px;line-height:1.6}
+  .toast-card .btn{width:100%}
+</style>
+</head>
+<body>
+  <div class="stage-top">
+    <div class="t"><span class="d"></span>移动端 · 副书记审批</div>
+    <a href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回原型导航</a>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span class="ri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm7 0h4V4H9v16zm7 0h4v-7h-4v7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7 2 9l10 11L22 9c-1-2-5-5-10-5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/></svg></span></div>
+    <div class="appbar"><a class="bk" href="approvals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a><div class="tt">任职证明审批</div></div>
+
+    <div class="screen">
+      <div class="card">
+        <div class="ch"><span class="bar"></span>申请信息</div>
+        <div class="info-list">
+          <div class="r"><span class="k">申请人</span><span class="v">张明（8209210133）</span></div>
+          <div class="r"><span class="k">组织</span><span class="v">校团委</span></div>
+          <div class="r"><span class="k">部门</span><span class="v">组织部</span></div>
+          <div class="r"><span class="k">职位</span><span class="v">部长</span></div>
+          <div class="r"><span class="k">任职期限</span><span class="v">2024.09 - 2025.09</span></div>
+          <div class="r"><span class="k">证明用途</span><span class="v">升学 / 保研</span></div>
+          <div class="r"><span class="k">证明编号</span><span class="v">202507003</span></div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>任职已满半年（10 个月），符合条件</div>
+          <div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>任职记录与在库信息一致</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="bar"></span>证明预览</div>
+        <div class="cert">
+          <div style="color:var(--text-3);font-size:11px">编号：202507003</div>
+          <h4>学生干部任职证明</h4>
+          <p><strong>张明</strong> 同学（身份证号：4301**********1234）于 2024 年 9 月 - 2025 年 9 月担任中南大学校团委组织部 部长。特此证明。</p>
+          <div class="sign">共青团中南大学委员会组织部<br><span class="seal">中南大学<br>组织部<br>专用章</span><br>2025 年 7 月 21 日</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="bar"></span>审批意见</div>
+        <div class="fitem"><label>意见 / 驳回原因</label><textarea class="ctrl" placeholder="通过可留空；驳回请说明原因"></textarea></div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <a class="btn btn-no" href="#reject-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>驳回</a>
+      <a class="btn btn-ok" href="#approve-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>通过并加签</a>
+    </div>
+
+    <div id="approve-done" class="toast-mask">
+      <div class="toast-card">
+        <div class="toast-ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+        <div class="toast-t">审批通过</div>
+        <div class="toast-s">已加盖电子签章，结果将通知申请人。</div>
+        <a class="btn btn-primary" href="approvals.html">返回待审批</a>
+      </div>
+    </div>
+
+    <div id="reject-done" class="toast-mask">
+      <div class="toast-card">
+        <div class="toast-ic no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></div>
+        <div class="toast-t">已驳回</div>
+        <div class="toast-s">驳回原因已记录，将通知申请人修改后重新提交。</div>
+        <a class="btn btn-primary" href="approvals.html">返回待审批</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

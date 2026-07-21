@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>入库申请详情 · 团学干部 · 学生</title>
+<style>
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --success:#1BB975; --success-bg:#E8FCF4; --success-border:#A7F3D0;
+    --warning:#F29100; --warning-bg:#FFF5E5; --warning-border:#FFE0B3;
+    --danger:#DF2027; --danger-bg:#FCE8EA; --danger-border:#F6BCBE;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#EAEEF2; --bg-page:#F4F6F9; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-md:0 4px 14px rgba(16,42,67,.08); --shadow-lg:0 10px 30px rgba(16,42,67,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font);color:var(--text-1);-webkit-font-smoothing:antialiased;background:linear-gradient(160deg,#e7edf3,#f4f6f9);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 12px}
+  a{text-decoration:none;color:inherit} svg{display:block}
+  .stage-top{width:390px;max-width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .stage-top .t{font-size:13px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:8px} .stage-top .t .d{width:8px;height:8px;border-radius:50%;background:var(--success)}
+  .stage-top a{font-size:12.5px;color:var(--primary);display:flex;align-items:center;gap:4px} .stage-top a svg{width:14px;height:14px}
+  .phone{width:390px;max-width:100%;height:812px;background:var(--bg-page);border-radius:40px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.05)}
+  .statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:14px;font-weight:600;color:var(--text-1);flex-shrink:0}
+  .statusbar .ri{display:flex;gap:6px;align-items:center} .statusbar svg{width:16px;height:16px}
+  .appbar{height:50px;display:flex;align-items:center;padding:0 16px;background:#fff;border-bottom:1px solid var(--border-light);flex-shrink:0;gap:8px}
+  .appbar .bk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--text-1)} .appbar .bk:active{background:var(--bg-page)} .appbar .bk svg{width:20px;height:20px}
+  .appbar .tt{font-size:16px;font-weight:600}
+  .screen{flex:1;overflow-y:auto;padding:16px 16px 24px} .screen::-webkit-scrollbar{width:0}
+  .status-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .status-card .t{font-size:15px;font-weight:700}
+  .status-card .s{font-size:12px;color:var(--text-3);margin-top:6px}
+  .tag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:var(--r-pill);font-size:11.5px;font-weight:500;flex-shrink:0} .tag.ok{background:var(--success-bg);color:var(--success)} .tag.warn{background:var(--warning-bg);color:var(--warning)} .tag.danger{background:var(--danger-bg);color:var(--danger)}
+  .card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:14px}
+  .card .ch{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+  .card .ch .l{display:flex;align-items:center;gap:8px} .card .ch .bar{width:4px;height:14px;border-radius:2px;background:var(--primary)}
+  .lock{font-size:11px;color:var(--text-ph);display:flex;align-items:center;gap:3px;font-weight:400} .lock svg{width:12px;height:12px}
+  .info-list .r{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--border-light);font-size:13.5px} .info-list .r:last-child{border-bottom:none}
+  .info-list .k{color:var(--text-3);flex-shrink:0} .info-list .v{color:var(--text-1);font-weight:500;text-align:right}
+  .tl{margin-top:14px}
+  .tl .item{position:relative;padding-left:28px;padding-bottom:20px}
+  .tl .item::before{content:"";position:absolute;left:7px;top:18px;bottom:-2px;width:2px;background:var(--border-light)}
+  .tl .item:last-child{padding-bottom:0} .tl .item:last-child::before{display:none}
+  .tl .item.done::before{background:var(--success)}
+  .tl .dot{position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--border);display:grid;place-items:center}
+  .tl .dot svg{width:9px;height:9px;color:#fff}
+  .tl .item.done .dot{background:var(--success);border-color:var(--success)}
+  .tl .item.active .dot{background:var(--warning);border-color:var(--warning)}
+  .tl .tt2{font-size:13.5px;font-weight:600;color:var(--text-1)}
+  .tl .item.wait .tt2{color:var(--text-3);font-weight:500}
+  .tl .ts{font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="stage-top">
+    <div class="t"><span class="d"></span>移动端 · 学生 APP</div>
+    <a href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回原型导航</a>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar">
+      <span>9:41</span>
+      <span class="ri">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm7 0h4V4H9v16zm7 0h4v-7h-4v7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7 2 9l10 11L22 9c-1-2-5-5-10-5z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/></svg>
+      </span>
+    </div>
+    <div class="appbar">
+      <a class="bk" href="cadre-apply.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div class="tt">入库申请详情</div>
+    </div>
+
+    <div class="screen">
+      <div class="status-card">
+        <div>
+          <div class="t">校青志协 · 项目部 · 干事</div>
+          <div class="s">2025-03-02 15:20 提交 · 校级</div>
+        </div>
+        <span class="tag warn">审核中</span>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="l"><span class="bar"></span>申请信息</div><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>脱敏保护</span></div>
+        <div class="info-list">
+          <div class="r"><span class="k">学号</span><span class="v">8209210133</span></div>
+          <div class="r"><span class="k">姓名</span><span class="v">张明</span></div>
+          <div class="r"><span class="k">学院</span><span class="v">电子信息学院</span></div>
+          <div class="r"><span class="k">班级</span><span class="v">通信2102</span></div>
+          <div class="r"><span class="k">身份证号</span><span class="v">4301**********1234</span></div>
+          <div class="r"><span class="k">政治面貌</span><span class="v">共青团员</span></div>
+          <div class="r"><span class="k">联系方式</span><span class="v">138****6021</span></div>
+          <div class="r"><span class="k">级别</span><span class="v">校级</span></div>
+          <div class="r"><span class="k">组织</span><span class="v">校青志协</span></div>
+          <div class="r"><span class="k">部门</span><span class="v">项目部</span></div>
+          <div class="r"><span class="k">职位</span><span class="v">干事</span></div>
+          <div class="r"><span class="k">任职时间</span><span class="v">2025.03 - 2026.03</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="l"><span class="bar"></span>审核流转</div></div>
+        <div class="tl">
+          <div class="item done">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span>
+            <div class="tt2">学生提交申请</div>
+            <div class="ts">张明 · 2025-03-02 15:20</div>
+          </div>
+          <div class="item active">
+            <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>
+            <div class="tt2">部门指导老师审核</div>
+            <div class="ts">审核中 · 校级申请由部门指导老师审核，预计 3 个工作日内完成</div>
+          </div>
+          <div class="item wait">
+            <span class="dot"></span>
+            <div class="tt2">通过入库</div>
+            <div class="ts">审核通过后正式入库，可在「我的干部信息」查看</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

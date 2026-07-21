@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申请任职证明 · 团学干部 · 学生</title>
+<style>
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --success:#1BB975; --success-bg:#E8FCF4; --warning:#F29100; --warning-bg:#FFF5E5; --warning-border:#FFE0B3; --danger:#DF2027;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#EAEEF2; --bg-page:#F4F6F9; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-lg:0 10px 30px rgba(16,42,67,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font);color:var(--text-1);-webkit-font-smoothing:antialiased;background:linear-gradient(160deg,#e7edf3,#f4f6f9);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 12px}
+  a{text-decoration:none;color:inherit} svg{display:block}
+  .stage-top{width:390px;max-width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .stage-top .t{font-size:13px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:8px} .stage-top .t .d{width:8px;height:8px;border-radius:50%;background:var(--success)}
+  .stage-top a{font-size:12.5px;color:var(--primary);display:flex;align-items:center;gap:4px} .stage-top a svg{width:14px;height:14px}
+  .phone{width:390px;max-width:100%;height:812px;background:var(--bg-page);border-radius:40px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.05)}
+  .statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:14px;font-weight:600;color:var(--text-1);flex-shrink:0} .statusbar .ri{display:flex;gap:6px} .statusbar svg{width:16px;height:16px}
+  .appbar{height:50px;display:flex;align-items:center;padding:0 16px;background:#fff;border-bottom:1px solid var(--border-light);flex-shrink:0;gap:8px}
+  .appbar .bk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center} .appbar .bk svg{width:20px;height:20px} .appbar .tt{font-size:16px;font-weight:600}
+  .screen{flex:1;overflow-y:auto;padding:16px} .screen::-webkit-scrollbar{width:0}
+  .banner{display:flex;gap:10px;align-items:flex-start;background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning);padding:12px 14px;border-radius:var(--r-md);font-size:12px;line-height:1.6;margin-bottom:16px} .banner svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+  .reclink{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--primary);font-weight:600;margin-bottom:16px} .reclink svg{width:15px;height:15px}
+  .lab{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px} .lab .bar{width:4px;height:14px;border-radius:2px;background:var(--primary)}
+  .seg-item{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--border-light);border-radius:var(--r-md);padding:16px;margin-bottom:12px}
+  .seg-item.on{border-color:var(--primary);background:var(--primary-light)}
+  .seg-item.dis{opacity:.6}
+  .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:grid;place-items:center} .seg-item.on .radio{border-color:var(--primary)} .seg-item.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
+  .seg-item .m{flex:1} .seg-item .m .t{font-size:14px;font-weight:600} .seg-item .m .d{font-size:12px;color:var(--text-3);margin-top:4px}
+  .tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:var(--r-pill);font-size:11px;font-weight:500} .tag.ok{background:var(--success-bg);color:var(--success)} .tag.warn{background:var(--warning-bg);color:var(--warning)}
+  .bottom-bar{padding:12px 16px;background:#fff;border-top:1px solid var(--border-light);flex-shrink:0}
+  .btn{width:100%;height:46px;border-radius:var(--r-md);font-size:15px;font-weight:600;font-family:var(--font);border:none;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px} .btn svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+  <div class="stage-top">
+    <div class="t"><span class="d"></span>移动端 · 学生 APP</div>
+    <a href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回原型导航</a>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span class="ri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm7 0h4V4H9v16zm7 0h4v-7h-4v7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7 2 9l10 11L22 9c-1-2-5-5-10-5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/></svg></span></div>
+    <div class="appbar"><a class="bk" href="home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a><div class="tt">申请任职证明</div></div>
+
+    <div class="screen">
+      <div class="banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.3L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.3a2 2 0 00-3.4 0z"/></svg>
+        <div>任职满半年方可申请；一次申请开具一份，多段任职请分别申请。</div>
+      </div>
+
+      <div class="lab"><span class="bar"></span>选择任职段</div>
+      <div class="seg-item on">
+        <span class="radio"></span>
+        <div class="m"><div class="t">校团委·组织部·部长</div><div class="d">校级 · 2024.09-2025.09 · 已任职 10 个月</div></div>
+        <span class="tag ok">符合</span>
+      </div>
+      <div class="seg-item">
+        <span class="radio"></span>
+        <div class="m"><div class="t">电子信息学院学生会·文体部·干事</div><div class="d">院级 · 2023.09-2024.06 · 任职 10 个月</div></div>
+        <span class="tag ok">符合</span>
+      </div>
+      <div class="seg-item dis">
+        <span class="radio"></span>
+        <div class="m"><div class="t">校青志协·志愿者</div><div class="d">校级 · 2025.03-至今 · 仅 4 个月</div></div>
+        <span class="tag warn">未满半年</span>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <a class="btn" href="cert-apply-form.html">下一步 · 填写信息<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>填写任职证明申请 · 团学干部</title>
+<style>
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --success:#1BB975; --success-bg:#E8FCF4; --success-border:#A7F3D0;
+    --warning:#F29100; --warning-bg:#FFF5E5; --warning-border:#FFE0B3;
+    --danger:#DF2027; --danger-bg:#FCE8EA; --danger-border:#F6BCBE;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#E9EEF3; --bg-page:#F5F7FA; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:4px; --r-md:8px; --r-lg:12px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-md:0 2px 10px rgba(16,42,67,.06); --shadow-lg:0 8px 28px rgba(16,42,67,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font);color:var(--text-1);background:var(--bg-page);-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  svg{display:block}
+  .app{display:flex;min-height:100vh}
+  .sidebar{width:236px;background:#fff;border-right:1px solid var(--border-light);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}
+  .s-brand{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--border-light);font-weight:700;font-size:16px}
+  .s-brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#4AA3E0,#006DAD);color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 4px 10px rgba(48,135,204,.35)}
+  .s-role{display:flex;align-items:center;gap:10px;margin:14px 16px;padding:12px;border-radius:var(--r-md);background:var(--primary-light)}
+  .s-role .av{width:38px;height:38px;border-radius:50%;object-fit:cover}
+  .s-role .n{font-size:13.5px;font-weight:600}
+  .s-role .r{font-size:11.5px;color:var(--primary-dark)}
+  .s-nav{flex:1;overflow-y:auto;padding:4px 12px 12px}
+  .s-glabel{font-size:11px;color:var(--text-ph);padding:14px 12px 6px;letter-spacing:.5px}
+  .s-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--r-md);color:var(--text-2);font-size:14px;margin-bottom:2px;transition:background .15s,color .15s}
+  .s-item:hover{background:var(--primary-light);color:var(--primary-dark)}
+  .s-item.active{background:var(--primary);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(48,135,204,.3)}
+  .s-item svg{width:18px;height:18px;flex-shrink:0}
+  .s-item .badge{margin-left:auto;background:var(--danger);color:#fff;font-size:11px;border-radius:var(--r-pill);padding:0 7px;height:18px;display:grid;place-items:center}
+  .s-foot{padding:12px;border-top:1px solid var(--border-light)}
+  .s-back{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r-md);color:var(--text-3);font-size:13px}
+  .s-back:hover{background:var(--bg-page);color:var(--primary)}
+  .s-back svg{width:16px;height:16px}
+  .main{flex:1;margin-left:236px;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:60px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:9}
+  .crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-3)}
+  .crumb a{color:var(--text-3)}
+  .crumb a:hover{color:var(--primary)}
+  .crumb b{color:var(--text-1);font-weight:600}
+  .crumb svg{width:15px;height:15px}
+  .tools{display:flex;align-items:center;gap:8px}
+  .t-btn{width:38px;height:38px;border-radius:var(--r-md);display:grid;place-items:center;color:var(--text-2);position:relative;cursor:pointer}
+  .t-btn:hover{background:var(--primary-light);color:var(--primary-dark)}
+  .t-btn svg{width:19px;height:19px}
+  .t-btn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--danger);border:2px solid #fff}
+  .t-user{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 5px;border-radius:var(--r-pill);cursor:pointer}
+  .t-user:hover{background:var(--bg-page)}
+  .t-user img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .t-user span{font-size:13px;font-weight:500}
+  .content{padding:24px;flex:1}
+  .page-title{font-size:20px;margin-bottom:4px}
+  .page-sub{color:var(--text-3);font-size:13px;margin-bottom:20px}
+  .card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);margin-bottom:18px}
+  .card-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-light)}
+  .card-h h3{font-size:16px;display:flex;align-items:center;gap:8px}
+  .card-h h3 .bar{width:4px;height:16px;border-radius:2px;background:var(--primary)}
+  .card-b{padding:22px}
+  .banner{display:flex;gap:12px;align-items:flex-start;background:var(--warning-bg);border:1px solid var(--warning-border);color:var(--warning);padding:14px 18px;border-radius:var(--r-md);font-size:13px;margin-bottom:18px}
+  .banner svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+
+  .cols{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+
+  /* segment select */
+  .seg-item{display:flex;gap:14px;align-items:center;padding:16px;border:1.5px solid var(--border-light);border-radius:var(--r-md);margin-bottom:12px;cursor:pointer;transition:all .15s}
+  .seg-item:hover{border-color:var(--primary-border)}
+  .seg-item.on{border-color:var(--primary);background:var(--primary-light)}
+  .seg-item.disabled{opacity:.6;cursor:not-allowed;background:#FAFBFC}
+  .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:grid;place-items:center}
+  .seg-item.on .radio{border-color:var(--primary)}
+  .seg-item.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
+  .seg-item .sm{flex:1}
+  .seg-item .sm .t{font-size:14.5px;font-weight:600}
+  .seg-item .sm .d{font-size:12.5px;color:var(--text-3);margin-top:4px}
+  .tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-pill);font-size:12px;font-weight:500}
+  .tag.ok{background:var(--success-bg);color:var(--success);border:1px solid var(--success-border)}
+  .tag.warn{background:var(--warning-bg);color:var(--warning);border:1px solid var(--warning-border)}
+  .tag.info{background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--primary-border)}
+  .tag.muted{background:#F1F2F3;color:var(--text-3);border:1px solid var(--border)}
+
+  .fitem{margin-bottom:16px}
+  .fitem label{display:block;font-size:13px;color:var(--text-2);margin-bottom:7px}
+  .fitem label .req{color:var(--danger);margin-left:2px}
+  .ctrl{width:100%;height:44px;padding:0 14px;border:1px solid var(--border);border-radius:var(--r-md);font-family:var(--font);font-size:14px;color:var(--text-1);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  .ctrl:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+  .ctrl.locked{background:#F6F8FA;color:var(--text-3)}
+  textarea.ctrl{height:auto;padding:12px 14px;resize:vertical;min-height:80px}
+  .hint{font-size:12px;color:var(--text-3);margin-top:6px}
+  .btn{height:44px;padding:0 22px;border-radius:var(--r-md);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#fff;color:var(--text-2);border-color:var(--border)}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .form-foot{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+
+  /* preview */
+  .cert{border:1px solid var(--border-light);border-radius:var(--r-md);padding:26px 24px;background:linear-gradient(180deg,#fff,#FBFDFF);font-size:13px;color:var(--text-2)}
+  .cert .no{color:var(--text-3);font-size:12px}
+  .cert h4{text-align:center;font-size:18px;color:var(--text-1);margin:18px 0 20px;letter-spacing:2px}
+  .cert p{line-height:2;text-indent:2em}
+  .cert .sign{text-align:right;margin-top:24px;line-height:1.9}
+  .cert .seal{display:inline-block;margin-top:6px;color:var(--danger);border:2px solid var(--danger);border-radius:50%;width:74px;height:74px;line-height:1.2;font-size:11px;display:grid;place-items:center;transform:rotate(-12deg);opacity:.65}
+  .watermark{text-align:center;color:var(--text-ph);font-size:12px;margin-top:10px}
+  @media(max-width:1080px){.cols{grid-template-columns:1fr}}
+  .toast-mask{position:fixed;inset:0;background:rgba(16,42,67,.45);display:none;align-items:center;justify-content:center;z-index:100}
+  .toast-mask:target{display:flex}
+  .toast-card{width:360px;background:#fff;border-radius:12px;padding:28px 24px;text-align:center;box-shadow:var(--shadow-lg)}
+  .toast-ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+  .toast-ic.ok{background:var(--success-bg);color:var(--success)} .toast-ic.warn{background:var(--danger-bg);color:var(--danger)}
+  .toast-ic svg{width:32px;height:32px}
+  .toast-t{font-size:18px;font-weight:700}
+  .toast-s{font-size:13px;color:var(--text-3);margin:8px 0 20px;line-height:1.7}
+  .toast-actions{display:flex;gap:12px;justify-content:center}
+  .toast-actions .btn{min-width:110px;width:auto;flex:0 0 auto;margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="s-brand"><div class="logo">团</div>团学干部</div>
+    <nav class="s-nav" style="padding-top:10px">
+      <a class="s-item" href="my-profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>我的干部信息</a>
+      <a class="s-item" href="cadre-apply.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>入库申请</a>
+      <a class="s-item" href="my-assessment.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>我的考核评价</a>      <a class="s-item active" href="cert-status.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 001 1h4"/><path d="M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>任职证明<span class="badge">1</span></a>
+    </nav>
+    <div class="s-foot"><a class="s-back" href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回原型导航</a></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><a href="cert-status.html">任职证明</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg><b>填写申请</b></div>
+      <div class="tools">
+        <a class="btn btn-ghost" href="cert-status.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回任职证明</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <h1 class="page-title">填写任职证明申请</h1>
+      <p class="page-sub">选择一段任职经历开具证明，提交后由所在部门/学院副书记审核并加盖电子签章。</p>
+
+      <div class="banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.3L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.3a2 2 0 00-3.4 0z"/></svg>
+        <div>开具规则：任职<strong>满半年</strong>方可申请；<strong>一次申请开具一份</strong>，多段任职需分别申请；申请仅填写开始时间，结束时间默认为一年后（管理员可调整）。</div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="card">
+            <div class="card-h"><h3><span class="bar"></span>第一步 · 选择任职段</h3></div>
+            <div class="card-b">
+              <div class="seg-item on">
+                <span class="radio"></span>
+                <div class="sm"><div class="t">校团委 · 组织部 · 部长</div><div class="d">校级 · 2024.09 - 2025.09 · 已任职 10 个月</div></div>
+                <span class="tag ok">符合条件</span>
+              </div>
+              <div class="seg-item">
+                <span class="radio"></span>
+                <div class="sm"><div class="t">电子信息学院学生会 · 文体部 · 干事</div><div class="d">院级 · 2023.09 - 2024.06 · 任职 10 个月</div></div>
+                <span class="tag ok">符合条件</span>
+              </div>
+              <div class="seg-item disabled">
+                <span class="radio"></span>
+                <div class="sm"><div class="t">校青志协 · 志愿者（近期）</div><div class="d">校级 · 2025.03 - 至今 · 仅任职 4 个月</div></div>
+                <span class="tag warn">未满半年</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h3><span class="bar"></span>第二步 · 填写申请信息</h3></div>
+            <div class="card-b">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+                <div class="fitem"><label>组织</label><input class="ctrl locked" value="中南大学校团委" readonly></div>
+                <div class="fitem"><label>部门</label><input class="ctrl locked" value="组织部" readonly></div>
+                <div class="fitem"><label>职位</label><input class="ctrl locked" value="部长" readonly></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="fitem"><label>任职开始时间<span class="req">*</span></label><input class="ctrl" type="month" value="2024-09"></div>
+                <div class="fitem"><label>任职结束时间（默认一年后）</label><input class="ctrl locked" value="2025-09" readonly><div class="hint">如需调整由管理员在后台修改</div></div>
+              </div>
+              <div class="fitem"><label>证明用途<span class="req">*</span></label>
+                <select class="ctrl"><option>升学 / 保研材料</option><option>就业 / 求职</option><option>评奖评优</option><option>其他</option></select>
+              </div>
+              <div class="fitem"><label>备注说明</label><textarea class="ctrl" placeholder="如有特殊说明可在此填写（选填）"></textarea></div>
+              <div class="form-foot">
+                <a class="btn btn-ghost" href="#save-done">保存草稿</a>
+                <a class="btn btn-primary" href="#submit-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>提交申请</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3><span class="bar"></span>证明预览</h3><span class="tag muted">模板效果</span></div>
+          <div class="card-b">
+            <div class="cert">
+              <div class="no">编号：2025 07 003（提交后自动生成）</div>
+              <h4>学生干部任职证明</h4>
+              <p><strong>张明</strong> 同学（身份证号：4301**********1234）于 2024 年 9 月 - 2025 年 9 月担任中南大学校团委组织部 部长。</p>
+              <p style="text-indent:2em">特此证明。</p>
+              <div class="sign">
+                共青团中南大学委员会组织部<br>
+                <span class="seal">中南大学<br>组织部<br>专用章</span><br>
+                2025 年 7 月 21 日
+              </div>
+            </div>
+            <div class="watermark">* 预览为模板示意，正式证明以审核通过后加盖电子签章版本为准</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="submit-done" class="toast-mask">
+  <div class="toast-card">
+    <div class="toast-ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+    <div class="toast-t">提交成功</div>
+    <div class="toast-s">任职证明申请已提交，由部门副书记审核并加盖电子签章，请留意通知。</div>
+    <div class="toast-actions">
+      <a class="btn btn-ghost" href="#">关闭</a>
+      <a class="btn btn-primary" href="cert-status.html">查看申请记录</a>
+    </div>
+  </div>
+</div>
+
+<div id="save-done" class="toast-mask">
+  <div class="toast-card">
+    <div class="toast-ic ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+    <div class="toast-t">草稿已保存</div>
+    <div class="toast-s">已填写的申请信息已暂存，可稍后继续填写后再提交。</div>
+    <div class="toast-actions">
+      <a class="btn btn-primary" href="#">关闭</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

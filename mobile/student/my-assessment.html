@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的考核 · 团学干部 · 学生</title>
+<style>
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --success:#1BB975; --success-bg:#E8FCF4; --warning:#F29100; --warning-bg:#FFF5E5; --danger:#DF2027;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#EAEEF2; --bg-page:#F4F6F9; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-lg:0 10px 30px rgba(16,42,67,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font);color:var(--text-1);-webkit-font-smoothing:antialiased;background:linear-gradient(160deg,#e7edf3,#f4f6f9);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 12px}
+  a{text-decoration:none;color:inherit} svg{display:block}
+  .stage-top{width:390px;max-width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .stage-top .t{font-size:13px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:8px} .stage-top .t .d{width:8px;height:8px;border-radius:50%;background:var(--success)}
+  .stage-top a{font-size:12.5px;color:var(--primary);display:flex;align-items:center;gap:4px} .stage-top a svg{width:14px;height:14px}
+  .phone{width:390px;max-width:100%;height:812px;background:var(--bg-page);border-radius:40px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.05)}
+  .statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:14px;font-weight:600;color:var(--text-1);flex-shrink:0} .statusbar .ri{display:flex;gap:6px} .statusbar svg{width:16px;height:16px}
+  .appbar{height:50px;display:flex;align-items:center;padding:0 16px;background:#fff;border-bottom:1px solid var(--border-light);flex-shrink:0;gap:8px} .appbar .bk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center} .appbar .bk svg{width:20px;height:20px} .appbar .tt{font-size:16px;font-weight:600}
+  .screen{flex:1;overflow-y:auto;padding:16px} .screen::-webkit-scrollbar{width:0}
+  .hero{border-radius:var(--r-lg);padding:22px;color:#fff;background:linear-gradient(140deg,#1BB975,#12996A);box-shadow:0 8px 22px rgba(27,185,117,.3);position:relative;overflow:hidden;margin-bottom:16px}
+  .hero::after{content:"";position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .hero .yr{font-size:12.5px;opacity:.9;position:relative} .hero .g{font-size:38px;font-weight:700;margin:6px 0;position:relative} .hero .d{font-size:12.5px;opacity:.92;position:relative}
+  .hero .add{position:absolute;right:20px;bottom:22px;text-align:right} .hero .add .v{font-size:26px;font-weight:700} .hero .add .l{font-size:11px;opacity:.9}
+  .card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:16px}
+  .card .ch{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px} .card .ch .bar{width:4px;height:14px;border-radius:2px;background:var(--primary)}
+  .rec{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-light)} .rec:last-child{border-bottom:none}
+  .rec .m{flex:1} .rec .m .t{font-size:13.5px;font-weight:600} .rec .m .s{font-size:11.5px;color:var(--text-3);margin-top:3px}
+  .rec .sc{font-size:18px;font-weight:700;color:var(--primary)}
+  .tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:var(--r-pill);font-size:11px;font-weight:500} .tag.ok{background:var(--success-bg);color:var(--success)} .tag.info{background:var(--primary-light);color:var(--primary-dark)}
+  .rules{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rule{border:1px solid var(--border-light);border-radius:var(--r-md);padding:10px 4px;text-align:center}
+  .rule .rg{font-size:12px;color:var(--text-2)} .rule .rs{font-size:16px;font-weight:700;margin-top:4px}
+  .rule.ex .rs{color:var(--success)} .rule.gd .rs{color:var(--primary)} .rule.ok2 .rs{color:var(--warning)} .rule.no .rs{color:var(--text-3)}
+  .rule.ex{border-color:var(--success);background:var(--success-bg)}
+  .banner{display:flex;gap:10px;align-items:flex-start;background:var(--primary-light);border:1px solid var(--primary-border);color:var(--primary-dark);padding:12px 14px;border-radius:var(--r-md);font-size:12px;line-height:1.6;margin-bottom:16px} .banner svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+  .tabbar{height:64px;background:#fff;border-top:1px solid var(--border-light);display:flex;flex-shrink:0;padding-bottom:4px}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-3);font-size:11px} .tabbar a svg{width:23px;height:23px} .tabbar a.on{color:var(--primary);font-weight:600}
+</style>
+</head>
+<body>
+  <div class="stage-top">
+    <div class="t"><span class="d"></span>移动端 · 学生 APP</div>
+    <a href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回原型导航</a>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><span class="ri"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm7 0h4V4H9v16zm7 0h4v-7h-4v7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7 2 9l10 11L22 9c-1-2-5-5-10-5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/></svg></span></div>
+    <div class="appbar"><a class="bk" href="home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></a><div class="tt">我的学年考核</div></div>
+
+    <div class="screen">
+      <div class="hero">
+        <div class="yr">2024-2025 学年 · 组织部 部长</div>
+        <div class="g">优秀</div>
+        <div class="d">第一类岗位 · 考核加分</div>
+        <div class="add"><div class="v">+1.5</div><div class="l">加分</div></div>
+      </div>
+
+      <div class="banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div>考核结果由老师后台录入并直接生效，用于综合测评加分。如有疑问请联系指导老师。</div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="bar"></span>历年考核记录</div>
+        <div class="rec"><div class="m"><div class="t">校团委组织部 · 部长</div><div class="s">2024-2025 · 第一类 · <span class="tag ok">优秀</span></div></div><div class="sc">+1.5</div></div>
+        <div class="rec"><div class="m"><div class="t">电子信息学院学生会 · 干事</div><div class="s">2023-2024 · 第三类 · <span class="tag info">良好</span></div></div><div class="sc">+0.3</div></div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><span class="bar"></span>本岗位加分区间（第一类）</div>
+        <div class="rules">
+          <div class="rule ex"><div class="rg">优秀</div><div class="rs">≤1.5</div></div>
+          <div class="rule gd"><div class="rg">良好</div><div class="rs">≤1</div></div>
+          <div class="rule ok2"><div class="rg">合格</div><div class="rs">≤0.6</div></div>
+          <div class="rule no"><div class="rg">不合格</div><div class="rs">0</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

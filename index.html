@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>团学干部 · 原型页面导航</title>
+<style>
+  /* ===== 设计 Token（对齐 design-system.md · 中南蓝体系） ===== */
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --brand-red:#DF2027;
+    --success:#1BB975; --success-bg:#E8FCF4; --success-border:#A7F3D0;
+    --warning:#F29100; --warning-bg:#FFF5E5; --warning-border:#FFE0B3;
+    --danger:#DF2027; --danger-bg:#FCE8EA; --danger-border:#F6BCBE;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#E3F1F9;
+    --bg-page:#F5F7FA; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:4px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06);
+    --shadow-md:0 2px 10px rgba(16,42,67,.06);
+    --shadow-lg:0 8px 28px rgba(16,42,67,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font); color:var(--text-1); background:var(--bg-page);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  svg{display:block}
+
+  /* ===== 顶部条 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);
+    backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--border-light);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .brand .logo-sm{
+    width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#4AA3E0,#006DAD);font-size:16px;font-weight:700;
+    box-shadow:0 4px 10px rgba(48,135,204,.35);
+  }
+  .brand small{color:var(--text-3);font-weight:400;font-size:13px;margin-left:2px}
+  .topnav{display:flex;gap:6px;align-items:center}
+  .topnav a{
+    padding:7px 14px;border-radius:var(--r-pill);font-size:13px;color:var(--text-2);
+    transition:background .15s,color .15s;
+  }
+  .topnav a:hover{background:var(--primary-light);color:var(--primary-dark)}
+
+  /* ===== Hero ===== */
+  .hero{
+    text-align:center;padding:64px 24px 40px;
+    background:radial-gradient(1200px 400px at 50% -120px,#E3F1F9 0%,rgba(227,241,249,0) 70%);
+  }
+  .hero .logo-lg{
+    width:96px;height:96px;border-radius:24px;margin:0 auto 24px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#4AA3E0,#006DAD);color:#fff;font-size:44px;font-weight:700;
+    box-shadow:0 16px 40px rgba(48,135,204,.35);
+  }
+  .hero h1{font-size:34px;letter-spacing:.5px;color:var(--text-1)}
+  .hero .sub{max-width:660px;margin:16px auto 0;color:var(--text-2);font-size:15px}
+  .hero .tag{margin-top:14px;font-weight:600;color:var(--text-1);font-size:15px}
+  .hero .pills{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--r-pill);
+    font-size:14px;border:1px solid var(--border);background:#fff;color:var(--text-2);
+    box-shadow:var(--shadow-sm);
+  }
+  .pill.primary{background:var(--primary-light);border-color:var(--primary-border);color:var(--primary-dark);font-weight:600}
+  .pill svg{width:16px;height:16px}
+
+  /* ===== 统计 ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+  .stat{text-align:center}
+  .stat .num{font-size:44px;font-weight:700;color:var(--primary);line-height:1.1;font-family:var(--font)}
+  .stat .lbl{color:var(--text-3);font-size:14px;margin-top:6px}
+
+  /* ===== 通用区块 ===== */
+  section{padding:36px 0}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .sec-head .bar{width:4px;height:20px;border-radius:2px;background:var(--primary)}
+  .sec-head h2{font-size:20px;color:var(--text-1)}
+  .sec-head .desc{color:var(--text-3);font-size:13px;margin-left:6px}
+
+  .banner{
+    display:flex;gap:12px;align-items:flex-start;background:var(--primary-light);
+    border:1px solid var(--primary-border);color:var(--primary-dark);
+    padding:14px 18px;border-radius:var(--r-md);font-size:13.5px;margin-top:28px;
+  }
+  .banner svg{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+
+  /* ===== 演示入口卡片：每行两个 ===== */
+  .entry-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .entry-card{
+    display:flex;align-items:center;gap:16px;background:var(--bg-card);
+    border:1px solid var(--border-light);border-radius:var(--r-lg);padding:20px 22px;
+    box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s,transform .2s;
+  }
+  .entry-card:hover{box-shadow:var(--shadow-lg);border-color:var(--primary-border);transform:translateY(-2px)}
+  .entry-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+  .entry-ico svg{width:26px;height:26px;color:#fff}
+  .ico-blue{background:linear-gradient(135deg,#4AA3E0,#006DAD)}
+  .ico-green{background:linear-gradient(135deg,#34D6A0,#1BB975)}
+  .ico-orange{background:linear-gradient(135deg,#FFB454,#F29100)}
+  .ico-purple{background:linear-gradient(135deg,#8EA2F0,#5B6FD6)}
+  .ico-teal{background:linear-gradient(135deg,#5AC8E0,#2D9CB8)}
+  .ico-red{background:linear-gradient(135deg,#F5737B,#DF2027)}
+  .entry-body{flex:1;min-width:0}
+  .entry-body h3{font-size:16px;display:flex;align-items:center;gap:8px}
+  .entry-body h3 .badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);background:var(--primary-light);color:var(--primary-dark)}
+  .entry-body p{color:var(--text-3);font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .entry-go{display:flex;align-items:center;gap:4px;color:var(--primary);font-size:13px;font-weight:600;flex-shrink:0}
+  .entry-go svg{width:16px;height:16px}
+
+  /* ===== 权限矩阵表 ===== */
+  .matrix-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{background:var(--primary-light);color:var(--primary-dark);font-weight:600;text-align:center;padding:14px 12px;white-space:nowrap}
+  thead th:first-child{text-align:left;padding-left:20px}
+  tbody td{padding:13px 12px;text-align:center;border-top:1px solid var(--border-light);color:var(--text-2)}
+  tbody td:first-child{text-align:left;padding-left:20px;color:var(--text-1);font-weight:500}
+  tbody tr:hover{background:#FAFCFE}
+  .yes{color:var(--success);font-weight:700}
+  .no{color:var(--text-ph)}
+  .scope{display:block;font-size:11px;color:var(--text-3);font-weight:400;margin-top:2px}
+  .ck{width:18px;height:18px;margin:0 auto;color:var(--success)}
+
+  /* ===== 流程图 ===== */
+  .flows{display:grid;gap:18px}
+  .flow-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm)}
+  .flow-title{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:18px;color:var(--text-1)}
+  .flow-title .dot{width:10px;height:10px;border-radius:50%;background:var(--primary)}
+  .flow-title .muted{font-size:12px;color:var(--text-3);font-weight:400}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .node{
+    padding:10px 14px;border-radius:var(--r-md);font-size:13px;background:var(--primary-light);
+    color:var(--primary-dark);border:1px solid var(--primary-border);white-space:nowrap;
+  }
+  .node.start{background:#fff;border-color:var(--border);color:var(--text-1);font-weight:600}
+  .node.dec{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning);font-weight:600}
+  .node.ok{background:var(--success-bg);border-color:var(--success-border);color:var(--success);font-weight:600}
+  .node.bad{background:var(--danger-bg);border-color:var(--danger-border);color:var(--danger)}
+  .arrow{color:var(--text-3);display:flex;align-items:center}
+  .arrow svg{width:18px;height:18px}
+  .flow-note{margin-top:14px;font-size:12.5px;color:var(--text-3);line-height:1.7}
+  .flow-branch{margin-top:10px}
+  .branch-lbl{font-size:12px;color:var(--text-3);margin:10px 0 6px}
+
+  /* ===== 功能清单 ===== */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm)}
+  .feat-card .fh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .feat-card .fh .fi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--primary-light)}
+  .feat-card .fh .fi svg{width:20px;height:20px;color:var(--primary)}
+  .feat-card h3{font-size:15px}
+  .feat-card ul{list-style:none;margin-top:6px}
+  .feat-card li{position:relative;padding-left:18px;color:var(--text-2);font-size:13px;margin:7px 0}
+  .feat-card li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--primary-border)}
+
+  /* ===== 页面目录 ===== */
+  .dir-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .dir-card{background:#fff;border:1px solid var(--border-light);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .dir-card .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-light)}
+  .dir-card .dh .dl{display:flex;align-items:center;gap:10px;font-weight:600}
+  .dir-card .dh .tag{font-size:11px;padding:3px 10px;border-radius:var(--r-pill);background:var(--muted-bg,#F1F2F3);color:var(--text-3)}
+  .dir-card .dh .fi{width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
+  .dir-card .dh .fi svg{width:18px;height:18px;color:#fff}
+  .dir-links{display:flex;flex-direction:column;gap:2px}
+  .dir-links a{
+    display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:var(--r-sm);
+    font-size:13px;color:var(--text-2);transition:background .15s,color .15s;
+  }
+  .dir-links a:hover{background:var(--primary-light);color:var(--primary-dark)}
+  .dir-links a .fn{color:var(--text-ph);font-size:12px}
+  .dir-links a:hover .fn{color:var(--primary)}
+  .dir-links .dgrp{font-size:11px;color:var(--text-ph);letter-spacing:.5px;padding:10px 10px 4px;font-weight:600}
+  .dir-links .dgrp:first-child{padding-top:2px}
+
+  footer{padding:36px 0 56px;text-align:center;color:var(--text-3);font-size:13px}
+  footer .line{width:40px;height:3px;background:var(--primary-border);border-radius:2px;margin:0 auto 18px}
+
+  @media(max-width:860px){
+    .stats{grid-template-columns:repeat(2,1fr);gap:24px}
+    .entry-grid,.feat-grid,.dir-grid{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部条 -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <div class="logo-sm">团</div>
+      团学干部 <small>原型页面导航</small>
+    </div>
+    <nav class="topnav">
+      <a href="#entries">演示入口</a>
+      <a href="#matrix">权限矩阵</a>
+      <a href="#flows">业务流程</a>
+      <a href="#directory">页面目录</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="wrap">
+    <div class="logo-lg">团</div>
+    <h1>团学干部 · 原型页面导航</h1>
+    <p class="sub">面向中南大学校团委的「团学干部」管理平台交互原型，覆盖<strong>干部信息管理与导入</strong>、<strong>学年任期考核</strong>、<strong>任职证明申请与开具</strong>三大核心业务，贯通校院两级、多角色协同。</p>
+    <p class="tag">PC 端（学生自助 / 录入老师·书记 / 审核副书记 / 系统管理员）+ 移动端（学生 / 副书记审批），双端完整覆盖。</p>
+    <div class="pills">
+      <span class="pill primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 4v16"/></svg>
+        静态高保真设计稿
+      </span>
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        内联 CSS · 中南蓝设计体系
+      </span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">41</div><div class="lbl">HTML 页面</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">终端形态</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">核心角色</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">业务模块</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 演示入口 -->
+<section id="entries" class="wrap">
+  <div class="sec-head"><span class="bar"></span><h2>演示入口</h2><span class="desc">一键进入各角色 / 端口页面（每行两个模块）</span></div>
+  <div class="entry-grid">
+    <a class="entry-card" href="pc/student/my-profile.html">
+      <div class="entry-ico ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M21 10v5M7 12v4c0 1 2.5 2 5 2s5-1 5-2v-4"/></svg></div>
+      <div class="entry-body"><h3>PC 端 · 学生自助 <span class="badge">学生</span></h3><p>入库申请 / 考核评价查看 / 任职证明申请</p></div>
+      <span class="entry-go">进入<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="entry-card" href="pc/admin/dashboard.html">
+      <div class="entry-ico ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+      <div class="entry-body"><h3>PC 端 · 后台管理端 <span class="badge">统一菜单</span></h3><p>老师/书记 · 副书记 · 管理员（统一菜单，按角色分配）</p></div>
+      <span class="entry-go">进入<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="entry-card" href="mobile/student/home.html">
+      <div class="entry-ico ico-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+      <div class="entry-body"><h3>移动端 · 学生 APP <span class="badge">移动</span></h3><p>入库申请 / 我的考核 / 证明申请与下载</p></div>
+      <span class="entry-go">进入<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="entry-card" href="mobile/reviewer/approvals.html">
+      <div class="entry-ico ico-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 10l2 2 4-4"/></svg></div>
+      <div class="entry-body"><h3>移动端 · 副书记审批 <span class="badge">移动审批</span></h3><p>待办证明审批 / 通过 / 驳回</p></div>
+      <span class="entry-go">进入<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- 权限矩阵 -->
+<section id="matrix" class="wrap">
+  <div class="sec-head"><span class="bar"></span><h2>角色权限矩阵</h2><span class="desc">校院两级共用页面，按数据权限区分</span></div>
+  <div class="matrix-card">
+    <table>
+      <thead>
+        <tr>
+          <th>功能 / 角色</th>
+          <th>学生<br><span style="font-weight:400;font-size:11px">团学干部本人</span></th>
+          <th>录入老师·书记<br><span style="font-weight:400;font-size:11px">部门指导 / 团委书记</span></th>
+          <th>审核副书记<br><span style="font-weight:400;font-size:11px">部门 / 学院</span></th>
+          <th>系统管理员</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>干部名单批量导入</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">本部门/学院</span></td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">全局</span></td></tr>
+        <tr><td>学生自助申请入库</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>入库申请审核</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">通过/驳回</span></td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">可代审</span></td></tr>
+        <tr><td>干部信息查看</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">仅本人</span></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td></tr>
+        <tr><td>身份证号明文查看</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">需授权</span></td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td></tr>
+        <tr><td>学年考核录入</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td></tr>
+        <tr><td>考核评价结果查看</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">仅本人</span></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td></tr>
+        <tr><td>任职证明申请</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>任职证明审核加签</td><td class="no">—</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span class="scope">可代审</span></td></tr>
+        <tr><td>分值区间 / 岗位类别配置</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td></tr>
+        <tr><td>数据字典 / 用户与权限</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes"><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 业务流程 -->
+<section id="flows" class="wrap">
+  <div class="sec-head"><span class="bar"></span><h2>核心业务与审核流程</h2><span class="desc">干部入库 · 学年考核 · 任职证明</span></div>
+  <div class="flows">
+
+    <div class="flow-card">
+      <div class="flow-title"><span class="dot"></span>干部入库 <span class="muted">两种来源</span></div>
+      <div class="branch-lbl">路径一 · 老师/书记批量导入</div>
+      <div class="flow">
+        <span class="node start">上传 Excel 名单</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">字段映射</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">校验 学号/身份证</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">身份证脱敏</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node ok">确认入库</span>
+      </div>
+      <div class="branch-lbl">路径二 · 学生自助申请入库</div>
+      <div class="flow">
+        <span class="node start">学生填写申请</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">提交待审</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node dec">老师/书记审核</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node ok">核对字段 · 正式入库</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node bad">驳回退回修改</span>
+      </div>
+      <div class="flow-note">校级申请 → 部门指导老师审核；院级申请 → 学院团委书记审核。入库后学生可在 PC / 移动端查看本人干部信息。</div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-title"><span class="dot"></span>学年任期考核 <span class="muted">后台直录，无需学生申请</span></div>
+      <div class="flow">
+        <span class="node start">管理员配置等级-分值区间</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">老师/书记录入 等级+分数</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node ok">结果直接生效</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">学生 PC/移动端查看</span>
+      </div>
+      <div class="flow-note">考核等级：优秀 / 良好 / 合格 / 不合格；各等级对应加分区间按岗位类别三档配置（详见管理员「岗位类别与加分指导分值」）。干部考核需在综合测评之前完成。</div>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-title"><span class="dot"></span>任职证明申请与审核 <span class="muted">任职满半年可申请</span></div>
+      <div class="flow">
+        <span class="node start">学生发起申请 · 选任职段</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node dec">部门/学院副书记审核</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node ok">加电子签章 · 生成证明</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="node">学生下载 / 查看</span>
+      </div>
+      <div class="flow-note">规则：任职满半年方可申请；一次申请开具一份，多段任职分别申请多份；申请仅填开始时间，默认一年后为结束时间，管理员可修改；证明编号 = 年 + 月 + 顺延号，落款「共青团中南大学委员会组织部」。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 功能清单 -->
+<section class="wrap">
+  <div class="sec-head"><span class="bar"></span><h2>功能清单</h2><span class="desc">三大模块能力总览</span></div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="fh"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87M12 12a4 4 0 100-8 4 4 0 000 8zm7-1a3 3 0 100-6"/></svg></div><h3>干部信息管理与导入</h3></div>
+      <ul>
+        <li>批量导入（校级 / 院级分层）与模板下载</li>
+        <li>学生自助申请入库 + 老师审核</li>
+        <li>身份证号脱敏，授权后可查看明文</li>
+        <li>多段任职记录、组织/部门/职位维护</li>
+      </ul>
+    </div>
+    <div class="feat-card">
+      <div class="fh"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><h3>学年任期考核</h3></div>
+      <ul>
+        <li>等级录入（优秀/良好/合格/不合格）+ 分数</li>
+        <li>等级-分值区间配置化（三档岗位类别）</li>
+        <li>后台直录、结果直接生效</li>
+        <li>学生端查看历年考核评价记录</li>
+      </ul>
+    </div>
+    <div class="feat-card">
+      <div class="fh"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 001 1h4"/><path d="M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/><path d="M9 13l2 2 4-4"/></svg></div><h3>任职证明申请与开具</h3></div>
+      <ul>
+        <li>满半年校验、按任职段申请</li>
+        <li>副书记线上审核、通过加电子签章</li>
+        <li>按模板自动生成、编号规则可配</li>
+        <li>PC / 移动端在线预览与下载</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 页面目录 -->
+<section id="directory" class="wrap">
+  <div class="sec-head"><span class="bar"></span><h2>全部页面目录</h2><span class="desc">按端口 + 角色分文件夹存放</span></div>
+  <div class="dir-grid">
+
+    <div class="dir-card">
+      <div class="dh"><div class="dl"><div class="fi ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M7 12v4c0 1 2.5 2 5 2s5-1 5-2v-4"/></svg></div>PC · 学生自助</div><span class="tag">pc/student · 9</span></div>
+      <div class="dir-links">
+        <a href="pc/student/cadre-apply.html">入库申请<span class="fn">cadre-apply.html</span></a>
+        <a href="pc/student/cadre-apply-form.html">入库申请填写<span class="fn">cadre-apply-form.html</span></a>
+        <a href="pc/student/cadre-apply-detail.html">入库申请详情<span class="fn">cadre-apply-detail.html</span></a>
+        <a href="pc/student/my-profile.html">我的干部信息<span class="fn">my-profile.html</span></a>
+        <a href="pc/student/my-assessment.html">我的考核评价记录<span class="fn">my-assessment.html</span></a>
+        <a href="pc/student/cert-status.html">任职证明（记录）<span class="fn">cert-status.html</span></a>
+        <a href="pc/student/cert-detail.html">任职证明详情<span class="fn">cert-detail.html</span></a>
+        <a href="pc/student/cert-apply.html">任职证明填写<span class="fn">cert-apply.html</span></a>
+        <a href="pc/student/cert-view.html">证明预览与下载<span class="fn">cert-view.html</span></a>
+      </div>
+    </div>
+
+    <div class="dir-card">
+      <div class="dh"><div class="dl"><div class="fi ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>PC · 后台管理端</div><span class="tag">pc · 统一菜单 · 16</span></div>
+      <div class="dir-links">
+        <div class="dgrp">干部管理</div>
+        <a href="pc/teacher/cadres.html">干部名单<span class="fn">teacher/cadres.html</span></a>
+        <a href="pc/teacher/cadre-import.html">干部名单 · 批量导入<span class="fn">teacher/cadre-import.html</span></a>
+        <a href="pc/teacher/cadre-apply-review.html">入库申请待审<span class="fn">teacher/cadre-apply-review.html</span></a>
+        <a href="pc/teacher/cadre-apply-audit.html">入库审核详情<span class="fn">teacher/cadre-apply-audit.html</span></a>
+        <a href="pc/teacher/cadre-detail.html">干部详情<span class="fn">teacher/cadre-detail.html</span></a>
+        <div class="dgrp">学年考核</div>
+        <a href="pc/teacher/assessment-entry.html">学年考核录入<span class="fn">teacher/assessment-entry.html</span></a>
+        <a href="pc/teacher/assessment-list.html">考核记录列表<span class="fn">teacher/assessment-list.html</span></a>
+        <a href="pc/admin/assessment-config.html">学年考核配置<span class="fn">admin/assessment-config.html</span></a>
+        <a href="pc/admin/assessment-config-form.html">学年考核配置填写<span class="fn">admin/assessment-config-form.html</span></a>
+        <a href="pc/admin/position-category.html">岗位类别与加分指导<span class="fn">admin/position-category.html</span></a>
+        <div class="dgrp">任职证明</div>
+        <a href="pc/reviewer/cert-review-list.html">任职证明待审<span class="fn">reviewer/cert-review-list.html</span></a>
+        <a href="pc/reviewer/cert-review-detail.html">审核详情<span class="fn">reviewer/cert-review-detail.html</span></a>
+        <a href="pc/reviewer/cert-archive.html">已办结 / 归档<span class="fn">reviewer/cert-archive.html</span></a>
+        <a href="pc/admin/cert-manage.html">证明全局管理<span class="fn">admin/cert-manage.html</span></a>
+        <a href="pc/admin/cert-config.html">证明编号/模板/签章<span class="fn">admin/cert-config.html</span></a>
+        <div class="dgrp">概览</div>
+        <a href="pc/admin/dashboard.html">数据总览<span class="fn">admin/dashboard.html</span></a>
+      </div>
+    </div>
+
+    <div class="dir-card">
+      <div class="dh"><div class="dl"><div class="fi ico-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>移动端 · 学生 APP</div><span class="tag">mobile/student · 12</span></div>
+      <div class="dir-links">
+        <a href="mobile/student/home.html">首页工作台<span class="fn">home.html</span></a>
+        <a href="mobile/student/my-items.html">我的事项<span class="fn">my-items.html</span></a>
+        <a href="mobile/student/cadre-apply.html">入库申请<span class="fn">cadre-apply.html</span></a>
+        <a href="mobile/student/cadre-apply-form.html">入库申请填写<span class="fn">cadre-apply-form.html</span></a>
+        <a href="mobile/student/cadre-apply-detail.html">入库申请详情<span class="fn">cadre-apply-detail.html</span></a>
+        <a href="mobile/student/my-profile.html">我的干部信息<span class="fn">my-profile.html</span></a>
+        <a href="mobile/student/my-assessment.html">我的学年考核<span class="fn">my-assessment.html</span></a>
+        <a href="mobile/student/cert-apply.html">申请任职证明<span class="fn">cert-apply.html</span></a>
+        <a href="mobile/student/cert-apply-form.html">申请表单填写<span class="fn">cert-apply-form.html</span></a>
+        <a href="mobile/student/cert-status.html">我的证明申请<span class="fn">cert-status.html</span></a>
+        <a href="mobile/student/cert-detail.html">证明申请详情<span class="fn">cert-detail.html</span></a>
+        <a href="mobile/student/cert-view.html">证明预览与下载<span class="fn">cert-view.html</span></a>
+      </div>
+    </div>
+
+    <div class="dir-card">
+      <div class="dh"><div class="dl"><div class="fi ico-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 10l2 2 4-4"/></svg></div>移动端 · 副书记审批</div><span class="tag">mobile/reviewer · 3</span></div>
+      <div class="dir-links">
+        <a href="mobile/reviewer/approvals.html">待审批列表<span class="fn">approvals.html</span></a>
+        <a href="mobile/reviewer/approval-detail.html">审批详情<span class="fn">approval-detail.html</span></a>
+        <a href="mobile/reviewer/processed.html">已处理<span class="fn">processed.html</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="line"></div>
+  团学干部管理平台 · 高保真交互原型 · 中南大学校团委<br>
+  设计体系：中南蓝 #3087CC · OPPOSans · 静态设计稿（图片来源 Unsplash）
+</footer>
+
+</body>
+</html>

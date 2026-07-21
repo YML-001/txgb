@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页 · 团学干部 · 学生</title>
+<style>
+  :root{
+    --primary:#3087CC; --primary-light:#E3F1F9; --primary-dark:#006DAD; --primary-border:#BADEF3;
+    --success:#1BB975; --success-bg:#E8FCF4; --success-border:#A7F3D0;
+    --warning:#F29100; --warning-bg:#FFF5E5; --warning-border:#FFE0B3;
+    --danger:#DF2027; --danger-bg:#FCE8EA; --danger-border:#F6BCBE;
+    --text-1:#3C444F; --text-2:#696F7D; --text-3:#9096A2; --text-ph:#ABB0BA;
+    --border:#C8CAD1; --border-light:#EAEEF2; --bg-page:#F4F6F9; --bg-card:#FFFFFF;
+    --font:'OPPOSans',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    --r-sm:6px; --r-md:10px; --r-lg:16px; --r-pill:999px;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.06); --shadow-md:0 4px 14px rgba(16,42,67,.08); --shadow-lg:0 10px 30px rgba(16,42,67,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--font);color:var(--text-1);-webkit-font-smoothing:antialiased;background:linear-gradient(160deg,#e7edf3,#f4f6f9);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 12px}
+  a{text-decoration:none;color:inherit} svg{display:block}
+  .stage-top{width:390px;max-width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .stage-top .t{font-size:13px;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:8px}
+  .stage-top .t .d{width:8px;height:8px;border-radius:50%;background:var(--success)}
+  .stage-top a{font-size:12.5px;color:var(--primary);display:flex;align-items:center;gap:4px}
+  .stage-top a svg{width:14px;height:14px}
+  .phone{width:390px;max-width:100%;height:812px;background:var(--bg-page);border-radius:40px;box-shadow:var(--shadow-lg);overflow:hidden;position:relative;display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.05)}
+  .statusbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:14px;font-weight:600;color:#fff;flex-shrink:0}
+  .statusbar .ri{display:flex;gap:6px;align-items:center} .statusbar svg{width:16px;height:16px}
+  .screen{flex:1;overflow-y:auto;padding-bottom:20px}
+  .screen::-webkit-scrollbar{width:0}
+
+  .hero{background:linear-gradient(160deg,#006DAD,#3087CC 70%);padding:0 20px 26px;color:#fff;border-radius:0 0 24px 24px}
+  .hero .top{display:flex;align-items:center;justify-content:space-between;padding-top:4px}
+  .hero .u{display:flex;align-items:center;gap:12px}
+  .hero .u img{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+  .hero .u .n{font-size:17px;font-weight:700} .hero .u .r{font-size:12px;opacity:.9;margin-top:2px}
+  .hero .bell{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;position:relative} .hero .bell svg{width:20px;height:20px} .hero .bell .dot{position:absolute;top:9px;right:10px;width:7px;height:7px;background:#FFD34E;border-radius:50%}
+  .hero .role-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:var(--r-md);padding:14px 16px;margin-top:18px;display:flex;align-items:center;justify-content:space-between}
+  .hero .role-card .l .t{font-size:13px;opacity:.9} .hero .role-card .l .b{font-size:15px;font-weight:700;margin-top:3px}
+  .hero .role-card .tag{background:rgba(255,255,255,.22);padding:5px 12px;border-radius:var(--r-pill);font-size:12px}
+
+  .quick-stats{display:flex;background:#fff;margin:16px 16px 0;border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+  .quick-stats .qs{flex:1;text-align:center;padding:16px 8px;position:relative;cursor:pointer;transition:background .15s}
+  .quick-stats .qs:active{background:#F1F6FB}
+  .quick-stats .qs::after{content:"";position:absolute;top:7px;right:7px;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ABB0BA' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 6 15 12 9 18'/%3E%3C/svg%3E") no-repeat center/contain}
+  .quick-stats .qs+.qs::before{content:"";position:absolute;left:0;top:20%;height:60%;width:1px;background:var(--border-light)}
+  .quick-stats .qs .v{font-size:20px;font-weight:700;color:var(--primary)} .quick-stats .qs .v.g{color:var(--success)}
+  .quick-stats .qs .l{font-size:12px;color:var(--text-3);margin-top:4px}
+
+  .sec{padding:20px 16px 0}
+  .sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .sec-h .t{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px} .sec-h .t .bar{width:4px;height:15px;border-radius:2px;background:var(--primary)}
+  .sec-h a{font-size:12.5px;color:var(--text-3);display:flex;align-items:center;gap:2px} .sec-h a svg{width:14px;height:14px}
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .feat{background:#fff;border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+  .feat .fi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center} .feat .fi svg{width:22px;height:22px;color:#fff}
+  .feat .ft{font-size:14.5px;font-weight:600} .feat .fd{font-size:11.5px;color:var(--text-3)}
+  .bg-blue{background:linear-gradient(135deg,#4AA3E0,#006DAD)} .bg-green{background:linear-gradient(135deg,#34D6A0,#1BB975)} .bg-orange{background:linear-gradient(135deg,#FFB454,#F29100)} .bg-purple{background:linear-gradient(135deg,#8EA2F0,#5B6FD6)}
+
+  .list{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+  .li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border-light)} .li:last-child{border-bottom:none}
+  .li .ic{width:36px;height:36px;border-radius:10px;background:var(--primary-light);display:grid;place-items:center;flex-shrink:0} .li .ic svg{width:18px;height:18px;color:var(--primary)}
+  .li .m{flex:1;min-width:0} .li .m .t{font-size:13.5px;font-weight:500} .li .m .s{font-size:11.5px;color:var(--text-3);margin-top:2px}
+  .tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:var(--r-pill);font-size:11px;font-weight:500}
+  .tag.warn{background:var(--warning-bg);color:var(--warning)} .tag.ok{background:var(--success-bg);color:var(--success)}
+
+  .tabbar{height:64px;background:#fff;border-top:1px solid var(--border-light);display:flex;flex-shrink:0;padding-bottom:4px}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-3);font-size:11px}
+  .tabbar a svg{width:23px;height:23px}
+  .tabbar a.on{color:var(--primary);font-weight:600}
+</style>
+</head>
+<body>
+  <div class="stage-top">
+    <div class="t"><span class="d"></span>移动端 · 学生 APP</div>
+    <a href="../../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>返回原型导航</a>
+  </div>
+
+  <div class="phone">
+    <div class="statusbar" style="background:#006DAD">
+      <span>9:41</span>
+      <span class="ri">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm7 0h4V4H9v16zm7 0h4v-7h-4v7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7 2 9l10 11L22 9c-1-2-5-5-10-5z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/></svg>
+      </span>
+    </div>
+
+    <div class="screen">
+      <div class="hero">
+        <div class="top">
+          <div class="u"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&q=80"><div><div class="n">你好，张明</div><div class="r">电子信息学院 · 通信2102</div></div></div>
+        </div>
+        <div class="role-card">
+          <div class="l"><div class="t">当前任职</div><div class="b">校团委组织部 · 部长</div></div>
+          <span class="tag">校级 · 在任</span>
+        </div>
+      </div>
+
+      <div class="quick-stats">
+        <a class="qs" href="my-profile.html"><div class="v">2</div><div class="l">任职记录</div></a>
+        <a class="qs" href="my-assessment.html"><div class="v g">优秀</div><div class="l">2024考核</div></a>
+        <a class="qs" href="cert-status.html"><div class="v">1</div><div class="l">审核中证明</div></a>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><div class="t"><span class="bar"></span>常用功能</div></div>
+        <div class="feat-grid">
+          <a class="feat" href="cadre-apply.html"><div class="fi bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></div><div class="ft">入库申请</div><div class="fd">自助填报干部信息</div></a>
+          <a class="feat" href="cert-status.html"><div class="fi bg-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 001 1h4M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg></div><div class="ft">申请任职证明</div><div class="fd">选任职段开具</div></a>
+          <a class="feat" href="my-assessment.html"><div class="fi bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div class="ft">我的考核</div><div class="fd">历年评价结果</div></a>
+          <a class="feat" href="my-profile.html"><div class="fi bg-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="ft">我的信息</div><div class="fd">任职档案</div></a>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><div class="t"><span class="bar"></span>最新动态</div><a href="my-items.html">更多<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="list">
+          <a class="li" href="cert-status.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3v4a1 1 0 001 1h4M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg></div><div class="m"><div class="t">任职证明申请审核中</div><div class="s">编号 202507003 · 今天 09:12</div></div><span class="tag warn">审核中</span></a>
+          <a class="li" href="my-assessment.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/></svg></div><div class="m"><div class="t">2024学年考核结果公布</div><div class="s">优秀 · 加分 +1.5</div></div><span class="tag ok">优秀</span></a>
+          <a class="li" href="my-profile.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg></div><div class="m"><div class="t">入库申请已通过</div><div class="s">校团委组织部 · 2024-09-05</div></div><span class="tag ok">已入库</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
